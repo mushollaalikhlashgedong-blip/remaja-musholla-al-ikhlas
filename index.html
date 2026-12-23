@@ -1,0 +1,65 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Musholla Al Ikhlas</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--gold:#e9bd5b;--line:#e9bd5b40}*{box-sizing:border-box;margin:0}
+body{background:#04150f;color:#f3f5ef;font:14px/1.6 Montserrat,sans-serif}a{color:inherit;text-decoration:none}[hidden]{display:none!important}
+.w{max-width:1100px;margin:auto;padding:16px 18px}nav,.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}nav{justify-content:space-between}
+.brand{font-weight:800;font-size:20px;color:var(--gold)}
+button,.btn{font:600 13px Montserrat,sans-serif;color:#f3f5ef;background:#0a2218;border:1px solid var(--line);border-radius:8px;padding:9px 15px;cursor:pointer}
+.g{background:#14804a}.y{background:var(--gold);color:#1b1402}
+.hero,.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));align-items:center}
+.hero{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+h1{font-size:clamp(28px,4.4vw,46px);line-height:1.2;margin-bottom:12px}h1 span{display:block;color:var(--gold)}h2{margin:14px 0 10px;font-size:21px}
+.hero img{width:100%;-webkit-mask:linear-gradient(90deg,#0000,#000 18%,#000 85%,#0000)}
+.box{background:#0a2218;border:1px solid var(--line);border-radius:14px;padding:16px;align-self:stretch}
+.box b.n{display:block;font-size:30px;color:var(--gold)}
+input,select{font:inherit;padding:9px;border-radius:8px;border:1px solid var(--line);background:#04150f;color:#f3f5ef;min-width:0}
+dialog{background:#0a2218;color:#f3f5ef;border:1px solid var(--gold);border-radius:16px;padding:22px;width:min(340px,92vw);margin:auto;text-align:center}dialog::backdrop{background:#000b}
+dialog input{width:100%;margin-bottom:10px}.qr{background:#fff;padding:10px;width:max-content;margin:12px auto;border-radius:8px}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}td,th{text-align:left;padding:8px;border-bottom:1px solid #fff2}
+@media print{body>*:not(#kartu){display:none}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}#kartu button{display:none}}
+</style></head><body>
+<div id="site">
+<nav class="w"><div class="brand">MUSHOLLA AL IKHLAS</div>
+<div class="row"><a href="#tentang">Tentang Kami</a><a href="#agenda">Kegiatan</a><a href="#cek">Keanggotaan</a><button onclick="masuk.showModal()">Login Admin</button><button class="y" onclick="daftar.showModal()">Registrasi Anggota</button></div></nav>
+<div class="w hero"><div><h1>Situs Web Resmi<span>Remaja Musholla Al Ikhlas</span></h1><p>Membangun persaudaraan, solidaritas, dan semangat berkarya bagi generasi muda Islam.</p><p class="row" style="margin-top:16px"><button class="g" onclick="daftar.showModal()">Gabung Sekarang</button><a class="btn" href="#agenda">Lihat Kegiatan</a></p></div><img src="hero.jpg" alt="Ilustrasi remaja musholla"></div>
+<div class="w grid"><div class="box">Anggota Aktif<b class="n" id="sa">-</b></div><div class="box">Cabang<b class="n" id="sc">-</b></div><div class="box">Kegiatan<b class="n" id="sk">-</b></div></div>
+<div class="w" id="cek"><h2>Kartu Anggota Digital</h2><form class="row" onsubmit="cari(event)"><input id="no" required placeholder="ALIKHLAS-XXXXXX" aria-label="Nomor anggota"><button class="g">Verifikasi nomor</button></form><p id="hasil" role="status"></p></div>
+<div class="w grid" id="tentang"><div class="box"><h3>Tentang Kami</h3>Wadah pembinaan remaja Islam yang berakhlak mulia, berilmu, dan bermanfaat.</div><div class="box"><h3>Visi & Misi</h3>Terdepan dalam dakwah dan pemberdayaan umat.</div><div class="box"><h3>Struktur Organisasi</h3>Ketua, Sekretaris, Bendahara, dan Koordinator Kegiatan.</div></div>
+<div class="w" id="agenda"><h2>Kegiatan</h2><div class="grid" id="daftarKeg"></div></div>
+<footer class="w">Musholla Al Ikhlas. [Alamat] · [Telepon] · [Email]</footer></div>
+<div id="admin" class="w" hidden>
+<nav><div class="brand">Dashboard Admin</div><button onclick="keluar()">Keluar</button></nav>
+<div class="grid" id="ring"></div>
+<h2>Anggota</h2><div class="row"><button class="g" onclick="daftar.showModal()">Tambah Anggota</button><button onclick="csv()">Unduh CSV</button><input id="q" placeholder="Cari nama" aria-label="Cari nama" oninput="tabel()"></div>
+<div class="tw"><table><thead><tr><th>Nama<th>Nomor<th>Cabang<th>HP<th>Jabatan<th>Status<th>Aksi</tr></thead><tbody id="rows"></tbody></table></div>
+<h2>Kegiatan</h2><form class="row" onsubmit="tambahKeg(event)"><input name="judul" required placeholder="Judul"><input name="tanggal" type="date" required><input name="lokasi" placeholder="Lokasi"><button class="g">Simpan kegiatan</button></form><div id="adminKeg"></div></div>
+<dialog id="daftar"><h2>Registrasi Anggota</h2><form onsubmit="kirim(event)"><input name="nama" required minlength="3" maxlength="80" placeholder="Nama lengkap"><input name="cabang" required maxlength="40" placeholder="Cabang / RT"><input name="hp" maxlength="20" placeholder="No. HP"><button class="g">Daftar</button> <button type="button" onclick="daftar.close()">Tutup</button></form></dialog>
+<dialog id="masuk"><h2>Login Admin</h2><form onsubmit="login(event)"><input name="email" type="email" required placeholder="Email"><input name="password" type="password" required placeholder="Kata sandi"><button class="g">Masuk</button> <button type="button" onclick="masuk.close()">Tutup</button></form></dialog>
+<dialog id="kartu"><div id="isi"></div><button onclick="print()">Cetak / simpan PDF</button> <button onclick="kartu.close()">Tutup</button></dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script>
+const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);let A=[];
+const el=(t,x='',c='')=>{const e=document.createElement(t);e.textContent=x;e.className=c;return e};
+const tombol=(x,f)=>{const b=el('button',x);b.onclick=f;return b};
+const gagal=e=>{if(e)alert('Gagal: '+e.message);return !!e};
+async function publik(){const{data:s}=await db.rpc('statistik');if(s){sa.textContent=s.anggota;sc.textContent=s.cabang;sk.textContent=s.kegiatan}
+const{data:k}=await db.from('kegiatan').select().order('tanggal',{ascending:false});daftarKeg.textContent='';adminKeg.textContent='';
+(k||[]).forEach(x=>{const t=x.judul+', '+x.tanggal+(x.lokasi?', '+x.lokasi:'');daftarKeg.append(el('div',t,'box'));const p=el('p',t+' ');p.append(tombol('Hapus',async()=>{if(confirm('Hapus kegiatan ini?')){const{error}=await db.from('kegiatan').delete().eq('id',x.id);if(!gagal(error))publik()}}));adminKeg.append(p)})}
+function lihat(m){isi.textContent='';const q=el('div','','qr');isi.append(el('div','MUSHOLLA AL IKHLAS','brand'),el('h2',m.nama),el('p',m.jabatan+', '+m.cabang),el('p',m.nomor+' ('+m.status+')'),q);new QRCode(q,{text:location.origin+location.pathname+'?no='+m.nomor,width:160,height:160});kartu.showModal()}
+async function cari(e){e&&e.preventDefault();const{data,error}=await db.rpc('verifikasi',{no:no.value});if(gagal(error))return;const m=data[0];hasil.textContent=m?'Ditemukan: '+m.nama+', status '+m.status+'.':'Nomor tidak ditemukan. Periksa kembali penulisannya.';if(m)lihat(m)}
+async function kirim(e){e.preventDefault();const f=e.target,{error}=await db.from('anggota').insert(Object.fromEntries(new FormData(f)));if(gagal(error))return;f.reset();daftar.close();if(admin.hidden)alert('Pendaftaran terkirim. Admin akan memverifikasi dan memberikan nomor anggota.');else muat()}
+async function login(e){e.preventDefault();const{error}=await db.auth.signInWithPassword(Object.fromEntries(new FormData(e.target)));if(gagal(error))return;e.target.reset();masuk.close();cekAdmin()}
+async function cekAdmin(){const{data:{session}}=await db.auth.getSession();if(!session)return;const{data}=await db.rpc('is_admin');if(!data){alert('Akun ini bukan admin.');return keluar()}site.hidden=true;admin.hidden=false;muat()}
+async function keluar(){await db.auth.signOut();location.reload()}
+async function muat(){const{data,error}=await db.from('anggota').select().order('dibuat',{ascending:false});if(gagal(error))return;A=data;tabel();publik()}
+async function ubah(id,v){const{error}=await db.from('anggota').update(v).eq('id',id);if(!gagal(error))muat()}
+function tabel(){ring.textContent='';[['Total Anggota',A.length],['Aktif',A.filter(a=>a.status==='aktif').length],['Menunggu Verifikasi',A.filter(a=>a.status==='menunggu').length]].forEach(([t,n])=>{const d=el('div',t,'box');d.append(el('b',n,'n'));ring.append(d)});
+rows.textContent='';A.filter(a=>a.nama.toLowerCase().includes(q.value.toLowerCase())).forEach(a=>{const r=el('tr');[a.nama,a.nomor,a.cabang,a.hp||'-',a.jabatan,a.status].forEach(v=>r.append(el('td',v)));const d=el('td');d.append(tombol(a.status==='aktif'?'Nonaktifkan':'Verifikasi',()=>ubah(a.id,{status:a.status==='aktif'?'nonaktif':'aktif'})),tombol('Jabatan',()=>{const j=prompt('Jabatan baru',a.jabatan);if(j)ubah(a.id,{jabatan:j})}),tombol('Kartu',()=>lihat(a)),tombol('Hapus',async()=>{if(confirm('Hapus '+a.nama+'?')){const{error}=await db.from('anggota').delete().eq('id',a.id);if(!gagal(error))muat()}}));r.append(d);rows.append(r)})}
+async function tambahKeg(e){e.preventDefault();const f=e.target,{error}=await db.from('kegiatan').insert(Object.fromEntries(new FormData(f)));if(!gagal(error)){f.reset();publik()}}
+function csv(){const k=['nomor','nama','cabang','hp','jabatan','status'],s=v=>'"'+String(v||'').replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"',a=el('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+[k,...A.map(m=>k.map(x=>m[x]))].map(r=>r.map(s).join(',')).join('\n')],{type:'text/csv'}));a.download='anggota.csv';a.click()}
+publik();cekAdmin();const n=new URLSearchParams(location.search).get('no');if(n){no.value=n;cari()}
+</script></body></html>
